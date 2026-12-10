@@ -1,1 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyGym Tracker</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
 
+    <main style="padding:40px; max-width:800px; margin:auto;">
+        <h1>MyGym Tracker</h1>
+        <p style="color:#92999F; margin-top:10px;">
+            Welcome to your personal fitness tracker.
+        </p>
+
+        <button id="logoutButton" style="margin-top:30px; max-width:180px;">
+            Sign Out
+        </button>
+    </main>
+
+    <script type="module">
+        import { protectPage, signOut } from "./js/auth.js";
+
+        const session = await protectPage();
+
+        if (session) {
+            document.getElementById("logoutButton")
+                .addEventListener("click", signOut);
+        }
+    </script>
+
+</body>
+</html>
