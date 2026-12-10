@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Recording | MyGym Tracker</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="workout-page-body">
+
+<main class="workout-page">
+
+    <header class="workout-header">
+        <div>
+            <div class="page-eyebrow">MY TRAINING</div>
+            <h1>Workout Recording</h1>
+            <p>Record your actual performance for every set.</p>
+        </div>
+
+        <div class="workout-header-actions">
+            <button id="backButton" class="secondary-btn" type="button">
+                Dashboard
+            </button>
+        </div>
+    </header>
+
+    <section class="workout-session-card">
+
+        <div class="workout-session-heading">
+            <div>
+                <h2>Today's Workout</h2>
+                <p id="programName">Loading active program...</p>
+            </div>
+
+            <span class="workout-status">Active Program</span>
+        </div>
+
+        <div class="workout-session-fields">
+
+            <div class="workout-field">
+                <label for="workoutDate">Workout Date</label>
+                <input type="date" id="workoutDate">
+            </div>
+
+            <div class="workout-field">
+                <label for="trainingDaySelect">Training Day</label>
+                <select id="trainingDaySelect" disabled>
+                    <option value="">Loading training days...</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="dayDescription" class="day-description"></div>
+
+    </section>
+
+    <div id="loadingMessage" class="workout-message">
+        Loading your training program...
+    </div>
+
+    <section id="noProgramMessage" class="workout-empty hidden">
+        <div class="workout-empty-icon">🏋️</div>
+        <h3>No Active Program Found</h3>
+        <p>
+            Please activate a training program in Training Programs
+            before recording a workout.
+        </p>
+        <button id="openProgramsBtn" class="primary-btn" type="button">
+            Training Programs
+        </button>
+    </section>
+
+    <section id="noExercisesMessage" class="workout-empty hidden">
+        <div class="workout-empty-icon">📋</div>
+        <h3>No Exercises in This Day</h3>
+        <p>Add exercises to this training day in Program Management.</p>
+    </section>
+
+    <section id="workoutContent" class="hidden">
+
+        <div class="workout-exercises-heading">
+            <div>
+                <h2>Exercises</h2>
+                <p>Enter the weight and repetitions completed in each set.</p>
+            </div>
+
+            <span id="exerciseCount" class="exercise-count">0 Exercises</span>
+        </div>
+
+        <div id="exercisesContainer"></div>
+
+        <section class="workout-notes-card">
+            <label for="sessionNotes">Workout Notes</label>
+            <textarea
+                id="sessionNotes"
+                rows="3"
+                placeholder="How did the workout feel? Any notes..."
+            ></textarea>
+        </section>
+
+        <div class="workout-save-area">
+
+            <div>
+                <div id="saveMessage" class="save-message"></div>
+                <p>Only completed sets with weight and reps will be saved.</p>
+            </div>
+
+            <button id="saveWorkoutBtn" class="primary-btn" type="button">
+                Save Workout
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script type="module" src="./js/workout.js"></script>
+
+</body>
+</html>
