@@ -1,100 +1,176 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyGym Tracker</title>
+    <title>MyGym Tracker | Dashboard</title>
     <link rel="stylesheet" href="./css/style.css">
-
-    <style>
-        body {
-            background: #F3F4F6;
-            color: #202124;
-        }
-
-        .dashboard {
-            max-width: 800px;
-            margin: auto;
-            padding: 40px;
-        }
-
-        .dashboard p {
-            color: #6B7280;
-            margin-top: 10px;
-        }
-
-        .dashboard-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 30px;
-        }
-
-        .dashboard-actions button {
-            min-width: 180px;
-            max-width: 220px;
-        }
-
-        @media (max-width: 600px) {
-            .dashboard {
-                padding: 25px 18px;
-            }
-
-            .dashboard-actions {
-                flex-direction: column;
-            }
-
-            .dashboard-actions button {
-                width: 100%;
-                max-width: none;
-            }
-        }
-    </style>
 </head>
 
-<body>
+<body class="dashboard-page-body">
 
-    <main class="dashboard">
+<main class="dashboard-page">
 
-        <h1>MyGym Tracker</h1>
-
-        <p>
-            Welcome to your personal fitness tracker.
-        </p>
-
-        <div class="dashboard-actions">
-
-            <button onclick="window.location.href='./program.html'">
-                Training Program
-            </button>
-
-            <button onclick="window.location.href='./workout.html'">
-                Workout Recording
-            </button>
-
-            <button onclick="window.location.href='./exercises.html'">
-                Exercise Library
-            </button>
-
-            <button id="logoutButton">
-                Sign Out
-            </button>
-
+    <header class="dashboard-header">
+        <div>
+            <div class="page-eyebrow">MY FITNESS OVERVIEW</div>
+            <h1>MyGym Tracker</h1>
+            <p>Track your training, progress and performance.</p>
         </div>
 
-    </main>
+        <div class="dashboard-header-actions">
+            <button class="secondary-btn" id="logoutButton">Sign Out</button>
+        </div>
+    </header>
 
-    <script type="module">
-        import { protectPage, signOut } from "./js/auth.js";
+    <section class="dashboard-welcome">
+        <div>
+            <h2>Your Training Dashboard</h2>
+            <p id="dashboardDate">Loading your overview...</p>
+        </div>
+        <a href="./workout.html" class="dashboard-start-btn">
+            + Start Workout
+        </a>
+    </section>
 
-        const session = await protectPage();
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Training Overview</h2>
+                <p>Your overall training statistics</p>
+            </div>
+        </div>
 
-        if (session) {
-            document.getElementById("logoutButton")
-                .addEventListener("click", signOut);
-        }
-    </script>
+        <div class="dashboard-stats-grid">
+
+            <article class="dashboard-stat-card">
+                <span>Total Workouts</span>
+                <strong id="totalWorkouts">—</strong>
+                <small>All recorded sessions</small>
+            </article>
+
+            <article class="dashboard-stat-card">
+                <span>This Month</span>
+                <strong id="monthlyWorkouts">—</strong>
+                <small>Workouts completed</small>
+            </article>
+
+            <article class="dashboard-stat-card">
+                <span>Total Sets</span>
+                <strong id="totalSets">—</strong>
+                <small>Successfully recorded</small>
+            </article>
+
+            <article class="dashboard-stat-card">
+                <span>Training Volume</span>
+                <strong id="totalVolume">—</strong>
+                <small>Total kg × repetitions</small>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Training Reports</h2>
+                <p>Your activity during the last eight weeks</p>
+            </div>
+        </div>
+
+        <div class="dashboard-reports-grid">
+
+            <article class="dashboard-panel">
+                <h3>Workouts per Week</h3>
+                <p>Number of recorded sessions</p>
+                <div id="weeklyWorkoutChart" class="dashboard-chart">
+                    <div class="dashboard-loading">Loading report...</div>
+                </div>
+            </article>
+
+            <article class="dashboard-panel">
+                <h3>Weekly Training Volume</h3>
+                <p>Total weight × repetitions</p>
+                <div id="weeklyVolumeChart" class="dashboard-chart">
+                    <div class="dashboard-loading">Loading report...</div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Personal Records</h2>
+                <p>Your highest recorded weight for each exercise</p>
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <div id="personalRecords">
+                <div class="dashboard-loading">Loading personal records...</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Workout History</h2>
+                <p>Your recently recorded training sessions</p>
+            </div>
+
+            <button class="secondary-btn dashboard-small-btn"
+                    id="toggleHistoryButton">
+                Show All
+            </button>
+        </div>
+
+        <div id="workoutHistory" class="dashboard-history">
+            <div class="dashboard-loading">Loading workout history...</div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Quick Access</h2>
+                <p>Manage your training</p>
+            </div>
+        </div>
+
+        <div class="dashboard-quick-links">
+            <a href="./workout.html">
+                <span>＋</span>
+                <strong>Workout Recording</strong>
+                <small>Record a new workout</small>
+            </a>
+
+            <a href="./program.html">
+                <span>▤</span>
+                <strong>Training Program</strong>
+                <small>Manage your program</small>
+            </a>
+
+            <a href="./exercises.html">
+                <span>▧</span>
+                <strong>Exercise Library</strong>
+                <small>Browse your exercises</small>
+            </a>
+        </div>
+    </section>
+
+    <div id="dashboardError" class="dashboard-error hidden"></div>
+
+    <footer class="dashboard-footer">
+        MyGym Tracker · Personal Training Dashboard
+    </footer>
+
+</main>
+
+<script type="module" src="./js/dashboard.js"></script>
 
 </body>
 </html>
-```
