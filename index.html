@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,25 +6,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MyGym Tracker</title>
     <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        body {
+            background: #F3F4F6;
+            color: #202124;
+        }
+
+        .dashboard {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+        }
+
+        .dashboard p {
+            color: #6B7280;
+            margin-top: 10px;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .dashboard-actions button {
+            min-width: 180px;
+            max-width: 220px;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                padding: 25px 18px;
+            }
+
+            .dashboard-actions {
+                flex-direction: column;
+            }
+
+            .dashboard-actions button {
+                width: 100%;
+                max-width: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <main style="padding:40px; max-width:800px; margin:auto;">
+    <main class="dashboard">
+
         <h1>MyGym Tracker</h1>
-        <p style="color:#92999F; margin-top:10px;">
+
+        <p>
             Welcome to your personal fitness tracker.
         </p>
-<button onclick="window.location.href='./program.html'"
-        style="margin-top:30px; max-width:220px;">
-    Training Program
-</button>
-        <button onclick="window.location.href='./exercises.html'"
-        style="margin-top:30px; max-width:220px;">
-    Exercise Library
-</button>
-        <button id="logoutButton" style="margin-top:30px; max-width:180px;">
-            Sign Out
-        </button>
+
+        <div class="dashboard-actions">
+
+            <button onclick="window.location.href='./program.html'">
+                Training Program
+            </button>
+
+            <button onclick="window.location.href='./workout.html'">
+                Workout Recording
+            </button>
+
+            <button onclick="window.location.href='./exercises.html'">
+                Exercise Library
+            </button>
+
+            <button id="logoutButton">
+                Sign Out
+            </button>
+
+        </div>
+
     </main>
 
     <script type="module">
@@ -39,3 +98,4 @@
 
 </body>
 </html>
+```
