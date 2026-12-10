@@ -145,3 +145,429 @@ footer {
     font-size: 12px;
     margin-top: 25px;
 }
+
+/* =====================================
+   EXERCISE LIBRARY
+===================================== */
+
+.library-page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 24px;
+}
+
+.library-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.library-header h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.library-header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.primary-btn,
+.secondary-btn {
+    width: auto;
+    min-height: 42px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.secondary-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.library-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 13px;
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card strong {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    margin-top: 9px;
+}
+
+.library-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    flex: 1;
+}
+
+.library-toolbar input,
+.library-toolbar select {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+}
+
+.library-toolbar input:focus,
+.library-toolbar select:focus {
+    border-color: var(--primary);
+}
+
+.library-toolbar select {
+    max-width: 210px;
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.exercise-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.exercise-image {
+    position: relative;
+    height: 190px;
+    background: #24282C;
+    overflow: hidden;
+}
+
+.exercise-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.exercise-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    color: var(--muted);
+}
+
+.inactive-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #555;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.exercise-card-body {
+    padding: 17px;
+}
+
+.muscle-tag {
+    display: inline-block;
+    background: rgba(201, 35, 45, 0.14);
+    color: #F0787E;
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.exercise-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    margin-top: 11px;
+}
+
+.exercise-category {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.exercise-description {
+    color: #B4BABF;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+    min-height: 42px;
+    overflow-wrap: anywhere;
+}
+
+.exercise-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.exercise-actions button {
+    padding: 9px;
+    font-size: 12px;
+    width: 50%;
+}
+
+.edit-btn {
+    background: var(--primary);
+}
+
+.toggle-btn {
+    background: #30363B;
+    color: var(--text);
+}
+
+.loading-message,
+.empty-message {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+}
+
+.empty-message h3 {
+    color: var(--text);
+    margin: 12px 0 7px;
+}
+
+.empty-icon {
+    font-size: 38px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   EXERCISE MODAL
+===================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+}
+
+.modal-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.close-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: #30363B;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.modal .form-group {
+    margin-bottom: 18px;
+}
+
+.modal .form-group label {
+    font-size: 13px;
+}
+
+.modal .form-group input,
+.modal .form-group select,
+.modal .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: #111315;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.modal .form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.modal .form-group input:focus,
+.modal .form-group select:focus,
+.modal .form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.modal .form-group small {
+    display: block;
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 11px;
+}
+
+.image-preview {
+    margin-top: 12px;
+}
+
+.image-preview img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    background: #111315;
+    border-radius: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    min-width: 120px;
+}
+
+@media (max-width: 850px) {
+    .exercise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .library-page {
+        padding: 23px 15px;
+    }
+
+    .library-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions button {
+        flex: 1;
+    }
+
+    .library-header h1 {
+        font-size: 25px;
+    }
+
+    .library-stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .library-toolbar {
+        flex-direction: column;
+    }
+
+    .library-toolbar select {
+        max-width: none;
+    }
+
+    .exercise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-image {
+        height: 210px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .modal-content {
+        padding: 19px;
+    }
+}
