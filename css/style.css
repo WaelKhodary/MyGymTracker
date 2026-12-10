@@ -1047,3 +1047,217 @@ footer {
         padding: 17px;
     }
 }
+
+/* =====================================
+   PROGRAM MANAGEMENT — LIGHT THEME
+   Scoped to program.html only.
+===================================== */
+
+body.program-page-body {
+    --background: #F3F4F6;
+    --surface: #FFFFFF;
+    --border: #DDE1E5;
+    --text: #202124;
+    --muted: #6B7280;
+    background: var(--background);
+    color: var(--text);
+}
+
+.program-page-body .program-page {
+    max-width: 1500px;
+    padding: 35px 28px 55px;
+}
+
+.program-page-body .program-header h1,
+.program-page-body .program-info-heading h2,
+.program-page-body .days-heading h2,
+.program-page-body .day-title-group h3,
+.program-page-body .empty-day-state h3 {
+    color: #202124;
+}
+
+.program-page-body .program-selector-card,
+.program-page-body .program-info-card,
+.program-page-body .training-day-card,
+.program-page-body .empty-day-state {
+    background: #FFFFFF;
+    border-color: #DDE1E5;
+    box-shadow: 0 2px 8px rgba(25, 35, 45, 0.035);
+}
+
+.program-page-body .program-selector select,
+.program-page-body .program-info-card .form-group input,
+.program-page-body .add-item-fields select,
+.program-page-body .add-item-fields input,
+.program-page-body .program-exercise-settings input,
+.program-page-body .item-notes-input,
+.program-page-body .modal .form-group input,
+.program-page-body .modal .form-group select,
+.program-page-body .modal .form-group textarea {
+    background: #FFFFFF;
+    color: #202124;
+    border-color: #D5D9DE;
+}
+
+.program-page-body .program-selector select:focus,
+.program-page-body .program-info-card .form-group input:focus,
+.program-page-body .add-item-fields select:focus,
+.program-page-body .add-item-fields input:focus,
+.program-page-body .program-exercise-settings input:focus,
+.program-page-body .modal .form-group input:focus,
+.program-page-body .modal .form-group select:focus,
+.program-page-body .modal .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(201, 35, 45, 0.10);
+}
+
+.program-page-body .training-day-header,
+.program-page-body .add-item-form {
+    background: #F7F8F9;
+}
+
+.program-page-body .day-number {
+    color: #FFFFFF;
+}
+
+.program-page-body .program-status,
+.program-page-body .active-badge {
+    color: #167A4A;
+}
+
+.program-page-body .active-badge {
+    background: #E8F5EE;
+}
+
+.program-page-body .inactive-program-badge {
+    color: #6B7280;
+    background: #EEF0F2;
+}
+
+.program-page-body .icon-action,
+.program-page-body .secondary-btn,
+.program-page-body .close-btn {
+    background: #ECEFF1;
+    color: #30343A;
+    border: 1px solid #DDE1E5;
+}
+
+.program-page-body .danger-action {
+    color: #C9232D;
+}
+
+.program-page-body .program-exercise-image,
+.program-page-body .program-exercise-placeholder {
+    background: #EEF0F2;
+    color: #6B7280;
+}
+
+.program-page-body .program-exercise-info strong {
+    color: #202124;
+}
+
+.program-page-body .program-exercise-info > span,
+.program-page-body .program-exercise-settings label,
+.program-page-body .days-heading p,
+.program-page-body .program-header p {
+    color: #6B7280;
+}
+
+.program-page-body .item-notes-input {
+    color: #555D66;
+}
+
+.program-page-body .modal {
+    background: rgba(25, 30, 35, 0.48);
+}
+
+.program-page-body .modal-content {
+    background: #FFFFFF;
+    border-color: #DDE1E5;
+    color: #202124;
+    box-shadow: 0 18px 55px rgba(20, 25, 30, 0.18);
+}
+
+.program-page-body .modal-header h2 {
+    color: #202124;
+}
+
+.program-page-body .modal-header p {
+    color: #6B7280;
+}
+
+.program-page-body .close-btn {
+    color: #30343A;
+}
+
+/* Clear labels and balanced add-exercise controls */
+.program-page-body .add-item-fields {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) repeat(3, minmax(105px, 125px)) auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.program-page-body .add-item-fields .form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.program-page-body .add-item-fields .form-field label {
+    display: block;
+    color: #4B5563;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.program-page-body .add-item-fields select,
+.program-page-body .add-item-fields input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.program-page-body .add-item-fields button {
+    width: auto;
+    min-width: 78px;
+    min-height: 44px;
+}
+
+.program-page-body .program-exercise-settings input {
+    color: #202124;
+}
+
+@media (max-width: 850px) {
+    .program-page-body .add-item-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .program-page-body .add-item-fields .exercise-select-field {
+        grid-column: 1 / -1;
+    }
+
+    .program-page-body .add-item-fields button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .program-page-body .program-page {
+        padding: 22px 14px 40px;
+    }
+
+    .program-page-body .add-item-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .program-page-body .add-item-fields .exercise-select-field,
+    .program-page-body .add-item-fields button {
+        grid-column: 1 / -1;
+    }
+}
