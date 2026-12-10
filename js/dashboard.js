@@ -1,5 +1,5 @@
 
-import { supabase } from "../supabase-client.js";
+import { supabase } from "./supabase-client.js";
 import { protectPage, signOut } from "./auth.js";
 
 let allSessions = [];
