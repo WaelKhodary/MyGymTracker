@@ -571,3 +571,479 @@ footer {
         padding: 19px;
     }
 }
+
+/* =====================================
+   PROGRAM MANAGEMENT
+===================================== */
+
+.program-page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 24px;
+}
+
+.program-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.program-header h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.program-header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.program-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.program-selector-card,
+.program-info-card,
+.training-day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.program-selector-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.program-selector {
+    flex: 1;
+    max-width: 500px;
+}
+
+.program-selector label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.program-selector select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    background: #111315;
+    color: var(--text);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.program-status {
+    color: #70C99A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.program-info-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.program-info-heading h2,
+.days-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+}
+
+.active-badge {
+    color: #70C99A;
+    background: rgba(65, 180, 120, 0.12);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.inactive-program-badge {
+    color: var(--muted);
+    background: #303438;
+}
+
+.program-info-card .form-group {
+    flex: 1;
+}
+
+.program-info-card .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: #111315;
+    color: var(--text);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.program-info-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.days-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 32px 0 18px;
+}
+
+.days-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.training-day-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.training-day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 19px 22px;
+    border-bottom: 1px solid var(--border);
+    background: #202428;
+}
+
+.day-title-group {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.day-number {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.day-title-group h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+}
+
+.day-title-group p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.day-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.icon-action {
+    width: auto;
+    min-width: 34px;
+    padding: 7px 10px;
+    background: #30363B;
+    color: var(--text);
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+.danger-action {
+    color: #FF858A;
+}
+
+.day-exercises {
+    padding: 5px 22px;
+}
+
+.program-exercise-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.program-exercise-image {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #303438;
+}
+
+.program-exercise-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.program-exercise-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.program-exercise-info {
+    flex: 1;
+    min-width: 130px;
+}
+
+.program-exercise-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.program-exercise-info > span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.item-notes-input {
+    width: 100%;
+    max-width: 230px;
+    margin-top: 8px;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 5px 0;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.program-exercise-settings {
+    display: flex;
+    gap: 8px;
+}
+
+.program-exercise-settings label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.program-exercise-settings input {
+    width: 65px;
+    padding: 8px 5px;
+    background: #111315;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    text-align: center;
+}
+
+.item-actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.add-item-form {
+    padding: 20px 22px;
+    background: #202428;
+}
+
+.add-item-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.add-item-fields {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.add-item-fields select,
+.add-item-fields input {
+    min-width: 0;
+    padding: 10px;
+    background: #111315;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.add-item-fields select {
+    flex: 1;
+}
+
+.add-item-fields input {
+    width: 85px;
+}
+
+.add-item-fields button {
+    width: auto;
+    min-width: 70px;
+}
+
+.empty-day-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-day-state h3 {
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.no-day-exercises {
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+
+    .program-exercise-row {
+        flex-wrap: wrap;
+    }
+
+    .program-exercise-settings {
+        margin-left: 80px;
+    }
+
+    .item-actions {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .program-page {
+        padding: 22px 14px;
+    }
+
+    .program-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .program-header-actions {
+        width: 100%;
+    }
+
+    .program-header-actions button {
+        flex: 1;
+    }
+
+    .program-header h1 {
+        font-size: 25px;
+    }
+
+    .program-selector-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .program-selector {
+        max-width: none;
+    }
+
+    .days-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .training-day-header {
+        padding: 15px;
+    }
+
+    .day-exercises {
+        padding: 5px 14px;
+    }
+
+    .program-exercise-row {
+        gap: 10px;
+    }
+
+    .program-exercise-image {
+        width: 53px;
+        height: 53px;
+    }
+
+    .program-exercise-settings {
+        margin-left: 63px;
+        width: calc(100% - 63px);
+        gap: 6px;
+    }
+
+    .program-exercise-settings label {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .program-exercise-settings input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .item-actions {
+        margin-left: 63px;
+        width: calc(100% - 63px);
+    }
+
+    .add-item-form {
+        padding: 16px 13px;
+    }
+
+    .add-item-fields {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .add-item-fields select {
+        grid-column: 1 / -1;
+    }
+
+    .add-item-fields input {
+        width: 100%;
+    }
+
+    .add-item-fields button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .program-info-card {
+        padding: 17px;
+    }
+}
