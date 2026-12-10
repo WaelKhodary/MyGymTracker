@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Programs | MyGym Tracker</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+<main class="program-page">
+
+    <header class="program-header">
+        <div>
+            <div class="page-eyebrow">MY TRAINING</div>
+            <h1>Training Programs</h1>
+            <p>Create and manage your personal workout programs.</p>
+        </div>
+
+        <div class="program-header-actions">
+            <button id="backButton" class="secondary-btn">Dashboard</button>
+            <button id="newProgramBtn" class="primary-btn">+ New Program</button>
+        </div>
+    </header>
+
+    <!-- PROGRAM SELECTOR -->
+
+    <section class="program-selector-card">
+
+        <div class="program-selector">
+            <label for="programSelect">Select Program</label>
+            <select id="programSelect">
+                <option value="">Loading programs...</option>
+            </select>
+        </div>
+
+        <div id="programStatus" class="program-status"></div>
+
+    </section>
+
+    <!-- PROGRAM EDITOR -->
+
+    <section id="programEditor" class="hidden">
+
+        <div class="program-info-card">
+
+            <div class="program-info-heading">
+                <h2>Program Information</h2>
+                <span id="activeProgramBadge" class="active-badge">Active</span>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="programName">Program Name</label>
+                    <input type="text" id="programName" maxlength="120">
+                </div>
+
+                <div class="form-group">
+                    <label for="programDescription">Description</label>
+                    <input type="text" id="programDescription"
+                        placeholder="Optional description">
+                </div>
+
+            </div>
+
+            <div class="program-info-actions">
+                <button id="saveProgramBtn" class="primary-btn">
+                    Save Changes
+                </button>
+
+                <button id="activateProgramBtn" class="secondary-btn">
+                    Set as Active
+                </button>
+            </div>
+
+        </div>
+
+        <!-- TRAINING DAYS -->
+
+        <div class="days-heading">
+            <div>
+                <h2>Training Days</h2>
+                <p>Manage the days and exercises in your program.</p>
+            </div>
+
+            <button id="addDayBtn" class="primary-btn">
+                + Add Training Day
+            </button>
+        </div>
+
+        <div id="daysContainer"></div>
+
+    </section>
+
+    <!-- EMPTY STATE -->
+
+    <section id="noPrograms" class="empty-message hidden">
+        <div class="empty-icon">🏋️</div>
+        <h3>No Training Programs Yet</h3>
+        <p>Create your first program to start organizing your workouts.</p>
+        <button id="emptyCreateBtn" class="primary-btn">
+            Create First Program
+        </button>
+    </section>
+
+    <div id="loadingMessage" class="loading-message">
+        Loading programs...
+    </div>
+
+    <!-- NEW PROGRAM MODAL -->
+
+    <div id="programModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Create New Program</h2>
+                    <p>Enter your new training program details.</p>
+                </div>
+
+                <button type="button" class="close-btn"
+                    data-action="close-program-modal">&times;</button>
+            </div>
+
+            <form id="newProgramForm">
+
+                <div class="form-group">
+                    <label for="newProgramName">Program Name *</label>
+                    <input type="text" id="newProgramName"
+                        maxlength="120" required
+                        placeholder="e.g. Upper / Lower Split">
+                </div>
+
+                <div class="form-group">
+                    <label for="newProgramDescription">Description</label>
+                    <textarea id="newProgramDescription" rows="3"
+                        placeholder="Program details..."></textarea>
+                </div>
+
+                <div id="programError" class="error-message"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn"
+                        data-action="close-program-modal">Cancel</button>
+
+                    <button type="submit" class="primary-btn"
+                        id="createProgramBtn">Create Program</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- NEW DAY MODAL -->
+
+    <div id="dayModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Add Training Day</h2>
+                    <p>Add a new day to the selected program.</p>
+                </div>
+
+                <button type="button" class="close-btn"
+                    data-action="close-day-modal">&times;</button>
+            </div>
+
+            <form id="newDayForm">
+
+                <div class="form-group">
+                    <label for="newDayName">Day Name *</label>
+                    <input type="text" id="newDayName"
+                        maxlength="100" required
+                        placeholder="e.g. Monday - Upper A">
+                </div>
+
+                <div class="form-group">
+                    <label for="newDayOrder">Display Order</label>
+                    <input type="number" id="newDayOrder"
+                        min="1" step="1" value="1" required>
+                </div>
+
+                <div id="dayError" class="error-message"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn"
+                        data-action="close-day-modal">Cancel</button>
+
+                    <button type="submit" class="primary-btn"
+                        id="createDayBtn">Add Day</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</main>
+
+<script type="module" src="./js/program.js"></script>
+
+</body>
+</html>
