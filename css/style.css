@@ -2199,3 +2199,229 @@ body.dashboard-page-body {
         padding: 16px;
     }
 }
+
+/* =====================================
+   EXERCISE LIBRARY — LIGHT THEME
+   Scoped to exercises.html only.
+===================================== */
+
+body.exercise-page-body {
+    --background: #F3F4F6;
+    --surface: #FFFFFF;
+    --border: #DDE1E5;
+    --text: #202124;
+    --muted: #6B7280;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+.exercise-page-body .library-header h1,
+.exercise-page-body .exercise-card h3,
+.exercise-page-body .empty-message h3,
+.exercise-page-body .modal-header h2 {
+    color: #202124;
+}
+
+.exercise-page-body .library-header p,
+.exercise-page-body .exercise-category,
+.exercise-page-body .loading-message,
+.exercise-page-body .empty-message,
+.exercise-page-body .modal-header p {
+    color: #6B7280;
+}
+
+.exercise-page-body .stat-card,
+.exercise-page-body .exercise-card {
+    background: #FFFFFF;
+    border-color: #DDE1E5;
+    box-shadow: 0 2px 8px rgba(25, 35, 45, 0.035);
+}
+
+.exercise-page-body .stat-card strong {
+    color: #202124;
+}
+
+.exercise-page-body .search-box input,
+.exercise-page-body .library-toolbar select {
+    background: #FFFFFF;
+    color: #202124;
+    border-color: #D5D9DE;
+}
+
+.exercise-page-body .search-box input::placeholder {
+    color: #92999F;
+}
+
+.exercise-page-body .search-box input:focus,
+.exercise-page-body .library-toolbar select:focus {
+    border-color: #C9232D;
+    box-shadow: 0 0 0 3px rgba(201, 35, 45, 0.10);
+}
+
+.exercise-page-body .exercise-image {
+    background: #EEF0F2;
+}
+
+.exercise-page-body .exercise-placeholder {
+    color: #92999F;
+}
+
+.exercise-page-body .muscle-tag {
+    background: #FCEBEC;
+    color: #B51F29;
+}
+
+.exercise-page-body .exercise-description {
+    color: #6B7280;
+}
+
+.exercise-page-body .toggle-btn {
+    background: #ECEFF1;
+    color: #30343A;
+    border: 1px solid #DDE1E5;
+}
+
+.exercise-page-body .inactive-badge {
+    background: #6B7280;
+    color: #FFFFFF;
+}
+
+.exercise-page-body .modal {
+    background: rgba(25, 30, 35, 0.48);
+}
+
+.exercise-page-body .modal-content {
+    background: #FFFFFF;
+    color: #202124;
+    border-color: #DDE1E5;
+    box-shadow: 0 18px 55px rgba(20, 25, 30, 0.18);
+}
+
+.exercise-page-body .modal .form-group label {
+    color: #4B5563;
+}
+
+.exercise-page-body .modal .form-group input,
+.exercise-page-body .modal .form-group select,
+.exercise-page-body .modal .form-group textarea {
+    background: #FFFFFF;
+    color: #202124;
+    border-color: #D5D9DE;
+}
+
+.exercise-page-body .modal .form-group input::placeholder,
+.exercise-page-body .modal .form-group textarea::placeholder {
+    color: #92999F;
+}
+
+.exercise-page-body .modal .form-group input:focus,
+.exercise-page-body .modal .form-group select:focus,
+.exercise-page-body .modal .form-group textarea:focus {
+    border-color: #C9232D;
+    box-shadow: 0 0 0 3px rgba(201, 35, 45, 0.10);
+}
+
+.exercise-page-body .modal .form-group small {
+    color: #6B7280;
+}
+
+.exercise-page-body .image-preview img {
+    background: #F3F4F6;
+}
+
+.exercise-page-body .close-btn {
+    background: #ECEFF1;
+    color: #30343A;
+    border: 1px solid #DDE1E5;
+}
+
+.exercise-page-body .error-message {
+    color: #B4232D;
+}
+
+@media (max-width: 600px) {
+    .exercise-page-body .library-page {
+        padding: 23px 15px;
+    }
+}
+
+
+/* =====================================
+   LOGIN — LIGHT THEME
+   Scoped to login.html only.
+===================================== */
+
+body.login-page-body {
+    --background: #F3F4F6;
+    --surface: #FFFFFF;
+    --border: #DDE1E5;
+    --text: #202124;
+    --muted: #6B7280;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+.login-page-body .login-logo h1 {
+    color: #202124;
+}
+
+.login-page-body .login-logo p,
+.login-page-body .login-subtitle,
+.login-page-body footer {
+    color: #6B7280;
+}
+
+.login-page-body #loginForm {
+    background: #FFFFFF;
+    border: 1px solid #DDE1E5;
+    box-shadow: 0 8px 30px rgba(25, 35, 45, 0.06);
+}
+
+.login-page-body #loginForm h2 {
+    color: #202124;
+}
+
+.login-page-body #loginForm label {
+    color: #4B5563;
+}
+
+.login-page-body .form-group input {
+    background: #FFFFFF;
+    color: #202124;
+    border-color: #D5D9DE;
+}
+
+.login-page-body .form-group input::placeholder {
+    color: #92999F;
+}
+
+.login-page-body .form-group input:focus {
+    border-color: #C9232D;
+    box-shadow: 0 0 0 3px rgba(201, 35, 45, 0.10);
+}
+
+.login-page-body .error-message {
+    color: #B4232D;
+}
+
+.login-page-body button {
+    background: #C9232D;
+    color: #FFFFFF;
+}
+
+.login-page-body button:hover {
+    background: #AD1E27;
+    opacity: 1;
+}
+
+@media (max-width: 480px) {
+    .login-page-body {
+        padding: 18px;
+    }
+
+    .login-page-body #loginForm {
+        padding: 24px 20px;
+    }
+}
