@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Library | MyGym Tracker</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <main class="library-page">
+
+        <header class="library-header">
+            <div>
+                <div class="page-eyebrow">MY TRAINING</div>
+                <h1>Exercise Library</h1>
+                <p>Manage your exercises and training references.</p>
+            </div>
+
+            <div class="header-actions">
+                <button id="addExerciseBtn" class="primary-btn">
+                    + Add Exercise
+                </button>
+                <button id="backButton" class="secondary-btn">
+                    Dashboard
+                </button>
+            </div>
+        </header>
+
+        <section class="library-stats">
+            <div class="stat-card">
+                <span>Total Exercises</span>
+                <strong id="totalExercises">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Active Exercises</span>
+                <strong id="activeExercises">0</strong>
+            </div>
+        </section>
+
+        <section class="library-toolbar">
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="searchExercises"
+                    placeholder="Search exercises..."
+                >
+            </div>
+
+            <select id="muscleFilter">
+                <option value="">All Muscle Groups</option>
+                <option value="Chest">Chest</option>
+                <option value="Back">Back</option>
+                <option value="Shoulders">Shoulders</option>
+                <option value="Biceps">Biceps</option>
+                <option value="Triceps">Triceps</option>
+                <option value="Quadriceps">Quadriceps</option>
+                <option value="Hamstrings">Hamstrings</option>
+                <option value="Glutes">Glutes</option>
+                <option value="Calves">Calves</option>
+                <option value="Core">Core</option>
+            </select>
+        </section>
+
+        <div id="loadingMessage" class="loading-message">
+            Loading exercises...
+        </div>
+
+        <div id="emptyMessage" class="empty-message hidden">
+            <div class="empty-icon">🏋️</div>
+            <h3>No exercises found</h3>
+            <p>Add your first exercise to start building your library.</p>
+        </div>
+
+        <section id="exerciseGrid" class="exercise-grid"></section>
+
+    </main>
+
+    <!-- Exercise Form Modal -->
+    <div id="exerciseModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Add New Exercise</h2>
+                    <p>Enter exercise information below.</p>
+                </div>
+
+                <button type="button" id="closeModalBtn"
+                    class="close-btn">&times;</button>
+            </div>
+
+            <form id="exerciseForm">
+
+                <input type="hidden" id="exerciseId">
+
+                <div class="form-group">
+                    <label for="exerciseName">Exercise Name *</label>
+                    <input
+                        type="text"
+                        id="exerciseName"
+                        placeholder="e.g. Chest Press Machine"
+                        maxlength="120"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="exerciseCategory">Equipment / Type</label>
+                        <select id="exerciseCategory">
+                            <option value="">Select type</option>
+                            <option value="Machine">Machine</option>
+                            <option value="Dumbbell">Dumbbell</option>
+                            <option value="Barbell">Barbell</option>
+                            <option value="Cable">Cable</option>
+                            <option value="Bodyweight">Bodyweight</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="muscleGroup">Target Muscle *</label>
+                        <select id="muscleGroup" required>
+                            <option value="">Select muscle</option>
+                            <option value="Chest">Chest</option>
+                            <option value="Back">Back</option>
+                            <option value="Shoulders">Shoulders</option>
+                            <option value="Biceps">Biceps</option>
+                            <option value="Triceps">Triceps</option>
+                            <option value="Quadriceps">Quadriceps</option>
+                            <option value="Hamstrings">Hamstrings</option>
+                            <option value="Glutes">Glutes</option>
+                            <option value="Calves">Calves</option>
+                            <option value="Core">Core</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="exerciseDescription">Exercise Instructions</label>
+                    <textarea
+                        id="exerciseDescription"
+                        rows="4"
+                        placeholder="Describe the correct exercise technique..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exerciseImage">Exercise Image</label>
+                    <input
+                        type="file"
+                        id="exerciseImage"
+                        accept="image/png,image/jpeg,image/webp"
+                    >
+                    <small>Supported formats: JPG, PNG, WEBP. Maximum 5 MB.</small>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <div id="formError" class="error-message"></div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="secondary-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="saveExerciseBtn" class="primary-btn">
+                        Save Exercise
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="./js/exercises.js"></script>
+
+</body>
+</html>
