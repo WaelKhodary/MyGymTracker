@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>MyGym Tracker - Login</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <div class="login-logo">
+            <div class="logo-icon">MG</div>
+            <h1>MyGym Tracker</h1>
+            <p>Your training. Your progress.</p>
+        </div>
+
+        <form id="loginForm">
+
+            <h2>Welcome Back</h2>
+            <p class="login-subtitle">
+                Sign in to continue your fitness journey.
+            </p>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <div id="loginError" class="error-message"></div>
+
+            <button type="submit" id="loginButton">
+                Sign In
+            </button>
+
+        </form>
+
+        <footer>
+            MyGym Tracker © 2026
+        </footer>
+
+    </main>
+
+    <script type="module" src="./js/login.js"></script>
+
+</body>
+</html>
