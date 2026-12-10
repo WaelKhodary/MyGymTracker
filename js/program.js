@@ -61,15 +61,23 @@ function escapeHTML(value) {
 
 async function loadExercises() {
 
-    const { data, error } = await supabase
-        .from("exercises")
-        .select("id, name, muscle_group, image_url")
-        .eq("user_id", currentUser.id)
-        .order("name");
+   const { data, error } = await supabase
+    .from("exercises")
+    .select("id, name, muscle_group, image_url, is_active")
+    .eq("user_id", currentUser.id)
+    .order("name");
 
     if (error) throw error;
 
     exercises = data || [];
+    console.log("Current user:", currentUser.id);
+console.log("Exercises loaded:", exercises);
+
+console.table(exercises.map(exercise => ({
+    name: exercise.name,
+    user_id: exercise.user_id,
+    is_active: exercise.is_active
+})));
 }
 
 // =====================================
@@ -302,28 +310,35 @@ function renderDays() {
 
                 <div class="add-item-fields">
 
-                    <select name="exercise_id" required>
-                        <option value="">Select exercise</option>
-                        ${exerciseOptions()}
-                    </select>
+    <div class="form-field exercise-select-field">
+        <label>Exercise</label>
+        <select name="exercise_id" required>
+            <option value="">Select exercise</option>
+            ${exerciseOptions()}
+        </select>
+    </div>
 
-                    <input type="number" name="sets"
-                        value="2" min="1" max="20"
-                        placeholder="Sets" required>
+    <div class="form-field">
+        <label>Sets</label>
+        <input type="number" name="sets"
+            value="2" min="1" max="20" required>
+    </div>
 
-                    <input type="number" name="reps_min"
-                        value="10" min="1" max="100"
-                        placeholder="Min reps" required>
+    <div class="form-field">
+        <label>Minimum Reps</label>
+        <input type="number" name="reps_min"
+            value="10" min="1" max="100" required>
+    </div>
 
-                    <input type="number" name="reps_max"
-                        value="12" min="1" max="100"
-                        placeholder="Max reps" required>
+    <div class="form-field">
+        <label>Maximum Reps</label>
+        <input type="number" name="reps_max"
+            value="12" min="1" max="100" required>
+    </div>
 
-                    <button type="submit" class="primary-btn">
-                        Add
-                    </button>
+    <button type="submit" class="primary-btn">Add</button>
 
-                </div>
+</div>
 
             </form>
         `;
@@ -337,9 +352,8 @@ function renderDays() {
 // =====================================
 
 function exerciseOptions() {
-
     return exercises
-        .filter(exercise => exercise.is_active)
+        .filter(exercise => exercise.is_active === true)
         .map(exercise => `
             <option value="${exercise.id}">
                 ${escapeHTML(exercise.name)}
