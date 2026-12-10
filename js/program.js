@@ -65,7 +65,6 @@ async function loadExercises() {
         .from("exercises")
         .select("id, name, muscle_group, image_url")
         .eq("user_id", currentUser.id)
-        .eq("is_active", true)
         .order("name");
 
     if (error) throw error;
@@ -339,11 +338,13 @@ function renderDays() {
 
 function exerciseOptions() {
 
-    return exercises.map(exercise => `
-        <option value="${exercise.id}">
-            ${escapeHTML(exercise.name)}
-        </option>
-    `).join("");
+    return exercises
+        .filter(exercise => exercise.is_active)
+        .map(exercise => `
+            <option value="${exercise.id}">
+                ${escapeHTML(exercise.name)}
+            </option>
+        `).join("");
 }
 
 // =====================================
